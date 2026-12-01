@@ -1,10 +1,38 @@
 """Shared plan structure only. No application or Oracle calculations."""
 import math
 
+TWO_LEVEL_TOPOLOGY = 'pgval_flink_two_level'
+SST_EVENT_FIELDS = frozenset(('id', 'page', 'timestamp'))
+REQUEST_FIELDS = frozenset(('id', 'timestamp', 'error_code', 'response_time'))
+
+
+def input_key_field(plan):
+    two_level = plan.get('topology') == TWO_LEVEL_TOPOLOGY
+    fields = REQUEST_FIELDS if two_level else SST_EVENT_FIELDS
+    field = plan['input'].get('key_field', 'id' if two_level else 'page')
+    if not isinstance(field, str) or field not in fields:
+        raise ValueError(f'Kafka input key field must name an event field: {field!r}')
+    return field
+
 
 def _number(value, name, positive=False):
     if type(value) not in (int, float) or not math.isfinite(value) or value < 0 or (positive and value == 0):
         raise ValueError(f'{name} must be a finite {"positive" if positive else "nonnegative"} number')
+
+
+def _check_event(event, topology):
+    if topology == TWO_LEVEL_TOPOLOGY:
+        if not isinstance(event, dict) or event.keys() != REQUEST_FIELDS:
+            raise ValueError('request must contain exactly id, timestamp, error_code, response_time')
+        if any(type(event[field]) is not int for field in ('id', 'error_code', 'response_time')):
+            raise ValueError('request id, error_code and response_time must be integers')
+        if not isinstance(event['timestamp'], str) or event['response_time'] < 0:
+            raise ValueError('request requires a timestamp string and nonnegative response_time')
+    else:
+        if not isinstance(event, dict) or event.keys() != SST_EVENT_FIELDS:
+            raise ValueError('event must contain exactly id, page, timestamp')
+        if type(event['id']) is not int or not isinstance(event['page'], str) or not isinstance(event['timestamp'], str):
+            raise ValueError('invalid event field type')
 
 
 def planned_events(plan):
@@ -39,7 +67,7 @@ def planned_events(plan):
         _number(trigger.get('delay_ms', 0), 'delay_ms')
         operation = action.get('type')
         if operation == 'publish':
-            # Serial publications give the SST Oracle a defined input order.
+            # Serial publications give the Oracle a defined input order.
             if last_publish and not (kind == 'action' and trigger.get('action_id') == last_publish and trigger.get('phase') == 'completed'):
                 raise ValueError('publish actions must follow completion of the previous publish action')
             if not last_publish and kind != 'test_start':
@@ -51,10 +79,7 @@ def planned_events(plan):
             if not isinstance(records, list) or not records:
                 raise ValueError('publish events must be a nonempty list')
             for event in records:
-                if not isinstance(event, dict) or set(event) != {'id', 'page', 'timestamp'}:
-                    raise ValueError('event must contain exactly id, page, timestamp')
-                if type(event['id']) is not int or not isinstance(event['page'], str) or not isinstance(event['timestamp'], str):
-                    raise ValueError('invalid event field type')
+                _check_event(event, plan.get('topology'))
             events.extend(records)
             last_publish = identifier
         elif operation == 'fault':

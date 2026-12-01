@@ -1,0 +1,374 @@
+{
+  "run_id": "p08-kt2-7f62af413fd9",
+  "plan_sha256": "bf389f6d696154ad0e71c2f7c4737a3f334eeeb0ea0d50b3be1b03f5b4bf00f0",
+  "validation": {
+    "processing_guarantee": "e1",
+    "levels": {
+      "minute_stats": {
+        "status": "pass",
+        "strict_output_match": true,
+        "expected_results": 600,
+        "observed_results": 600,
+        "ignored_tail_results": 1,
+        "correct_results": 600,
+        "correct_result_fraction": 1.0,
+        "permitted_repeated_results": 0,
+        "missing_contributions": 0,
+        "extra_contributions": 0,
+        "issues": []
+      },
+      "period_status": {
+        "status": "pass",
+        "strict_output_match": true,
+        "expected_results": 60,
+        "observed_results": 60,
+        "ignored_tail_results": 0,
+        "correct_results": 60,
+        "correct_result_fraction": 1.0,
+        "permitted_repeated_results": 0,
+        "missing_contributions": 0,
+        "extra_contributions": 0,
+        "issues": []
+      }
+    },
+    "scope": "committed minute_stats and period_status for the evaluated windows",
+    "fault_execution": "not_checked"
+  },
+  "completion": {
+    "jobs": [
+      {
+        "watermark": {
+          "required": 36059999,
+          "subtasks": [
+            {
+              "id": "0.currentInputWatermark",
+              "value": "36060000"
+            }
+          ],
+          "vertex_id": "a15412324c5bee2c478bcf9456892681",
+          "job_id": "e8970422d2ae5a6c94eb81dc679fb03a",
+          "observed_unix_ns": 1796162808139094100
+        },
+        "last_triggered_at_observation": 25,
+        "completed_checkpoint": {
+          "id": 26,
+          "status": "COMPLETED",
+          "trigger_timestamp": 1796162810641,
+          "latest_ack_timestamp": 1796162810770,
+          "end_to_end_duration": 129
+        },
+        "final_attempt": {
+          "attempt": 1,
+          "status": "RUNNING",
+          "start-time": 1796162712295,
+          "taskmanager-id": "172.25.0.6:44633-d30eca"
+        },
+        "service": "jobmanager",
+        "restored_checkpoint": {
+          "id": 5,
+          "restore_timestamp": 1796162699664,
+          "is_savepoint": false,
+          "external_path": "file:/checkpoints/e8970422d2ae5a6c94eb81dc679fb03a/chk-5"
+        }
+      },
+      {
+        "watermark": {
+          "required": 35999999,
+          "subtasks": [
+            {
+              "id": "0.currentInputWatermark",
+              "value": "35999999"
+            }
+          ],
+          "vertex_id": "9d4fa07eedf324b08743281f289c02f9",
+          "job_id": "1747d4dc35bec3cff9cf2d04563f7dc8",
+          "observed_unix_ns": 1796162813721722200
+        },
+        "last_triggered_at_observation": 28,
+        "completed_checkpoint": {
+          "id": 29,
+          "status": "COMPLETED",
+          "trigger_timestamp": 1796162814508,
+          "latest_ack_timestamp": 1796162814638,
+          "end_to_end_duration": 130
+        },
+        "final_attempt": {
+          "attempt": 0,
+          "status": "RUNNING",
+          "start-time": 1796162665549,
+          "taskmanager-id": "172.25.0.5:42195-eb8401"
+        },
+        "service": "period-manager"
+      }
+    ],
+    "kafka": {
+      "log_end": {
+        "request": 5402,
+        "minute_stats": 629,
+        "period_status": 81
+      },
+      "last_stable_offset": {
+        "request": 5402,
+        "minute_stats": 629,
+        "period_status": 81
+      },
+      "consumer_eof": {
+        "minute_stats": 629,
+        "period_status": 81,
+        "request": 5402
+      },
+      "isolation_level": "read_committed",
+      "partition": 0,
+      "unix_ns": 1796162816824603400,
+      "monotonic_ns": 1625852781000000
+    }
+  },
+  "minute_stats": [
+    {
+      "window_start": 5040000,
+      "response_time_sum": 5465,
+      "avg_response_time": 683.125,
+      "p95_response_time": 945,
+      "p99_response_time": 945,
+      "status_counts": {
+        "200": 4,
+        "503": 4
+      },
+      "request_ids": [
+        757,
+        758,
+        759,
+        760,
+        761,
+        762,
+        763,
+        764
+      ]
+    }
+  ],
+  "period_status": [
+    {
+      "window_start": 4800000,
+      "failed_minute_count": 3,
+      "alert_level": "crit",
+      "avg_response_time": 515.5934065934066,
+      "max_p99_response_time": 959,
+      "minute_windows": [
+        4800000,
+        4860000,
+        4920000,
+        4980000,
+        5040000,
+        5100000,
+        5160000,
+        5220000,
+        5280000,
+        5340000
+      ]
+    }
+  ],
+  "audit": {
+    "status": "pass",
+    "plan_sha256": "bf389f6d696154ad0e71c2f7c4737a3f334eeeb0ea0d50b3be1b03f5b4bf00f0",
+    "input": {
+      "status": "match",
+      "planned": 5402,
+      "observed": 5402,
+      "missing": 0,
+      "extra": 0
+    },
+    "output_schema_errors": [],
+    "evidence_errors": [],
+    "confirmed_faults": [
+      {
+        "action_id": "restart-at-minute",
+        "observed_duration_ms": 7594.0
+      }
+    ],
+    "validator_status": "pass",
+    "topic_records": {
+      "request": 5402,
+      "minute_stats": 601,
+      "period_status": 60
+    }
+  },
+  "gate": {
+    "signal": {
+      "run_id": "p08-kt2-7f62af413fd9",
+      "action_id": "restart-at-minute",
+      "name": "before_minute_emit",
+      "window_start": 5040000,
+      "attempt": 0,
+      "subtask": 0,
+      "unix_ms": 1796162694781,
+      "minute_stats": {
+        "window_start": 5040000,
+        "response_time_sum": 5465,
+        "avg_response_time": 683.125,
+        "p95_response_time": 945,
+        "p99_response_time": 945,
+        "status_counts": {
+          "200": 4,
+          "503": 4
+        },
+        "request_ids": [
+          757,
+          758,
+          759,
+          760,
+          761,
+          762,
+          763,
+          764
+        ]
+      }
+    },
+    "replay": {
+      "run_id": "p08-kt2-7f62af413fd9",
+      "action_id": "restart-at-minute",
+      "name": "before_minute_emit",
+      "window_start": 5040000,
+      "attempt": 1,
+      "subtask": 0,
+      "unix_ms": 1796162713898,
+      "minute_stats": {
+        "window_start": 5040000,
+        "response_time_sum": 5465,
+        "avg_response_time": 683.125,
+        "p95_response_time": 945,
+        "p99_response_time": 945,
+        "status_counts": {
+          "200": 4,
+          "503": 4
+        },
+        "request_ids": [
+          757,
+          758,
+          759,
+          760,
+          761,
+          762,
+          763,
+          764
+        ]
+      }
+    }
+  },
+  "fault_journal": [
+    {
+      "unix_ns": 1796162694851280700,
+      "monotonic_ns": 1625730796000000,
+      "phase": "stage_observed",
+      "action_id": "restart-at-minute",
+      "signal": {
+        "run_id": "p08-kt2-7f62af413fd9",
+        "action_id": "restart-at-minute",
+        "name": "before_minute_emit",
+        "window_start": 5040000,
+        "attempt": 0,
+        "subtask": 0,
+        "unix_ms": 1796162694781,
+        "minute_stats": {
+          "window_start": 5040000,
+          "response_time_sum": 5465,
+          "avg_response_time": 683.125,
+          "p95_response_time": 945,
+          "p99_response_time": 945,
+          "status_counts": {
+            "200": 4,
+            "503": 4
+          },
+          "request_ids": [
+            757,
+            758,
+            759,
+            760,
+            761,
+            762,
+            763,
+            764
+          ]
+        }
+      }
+    },
+    {
+      "unix_ns": 1796162694851280700,
+      "monotonic_ns": 1625730796000000,
+      "phase": "started",
+      "action_id": "restart-at-minute",
+      "type": "fault"
+    },
+    {
+      "unix_ns": 1796162695263018700,
+      "monotonic_ns": 1625731218000000,
+      "phase": "kill_requested",
+      "action_id": "restart-at-minute",
+      "container": "dce9ac342ca57dd64b2266acb20eb4825a6744b6b28329d2b182fb9643b6b90a",
+      "started_at": "2026-12-01T22:03:45.080857322Z"
+    },
+    {
+      "unix_ns": 1796162696081541300,
+      "monotonic_ns": 1625732031000000,
+      "phase": "fault_applied",
+      "action_id": "restart-at-minute",
+      "container": "dce9ac342ca57dd64b2266acb20eb4825a6744b6b28329d2b182fb9643b6b90a",
+      "exit_code": 137,
+      "finished_at": "2026-12-01T22:04:55.661263881Z"
+    },
+    {
+      "unix_ns": 1796162703677296400,
+      "monotonic_ns": 1625739625000000,
+      "phase": "fault_removed",
+      "action_id": "restart-at-minute",
+      "container": "dce9ac342ca57dd64b2266acb20eb4825a6744b6b28329d2b182fb9643b6b90a",
+      "started_at": "2026-12-01T22:05:02.928540499Z"
+    },
+    {
+      "unix_ns": 1796162703677296400,
+      "monotonic_ns": 1625739625000000,
+      "phase": "completed",
+      "action_id": "restart-at-minute"
+    },
+    {
+      "unix_ns": 1796162813625826400,
+      "monotonic_ns": 1625849578000000,
+      "phase": "stage_replayed",
+      "action_id": "restart-at-minute",
+      "replay": {
+        "run_id": "p08-kt2-7f62af413fd9",
+        "action_id": "restart-at-minute",
+        "name": "before_minute_emit",
+        "window_start": 5040000,
+        "attempt": 1,
+        "subtask": 0,
+        "unix_ms": 1796162713898,
+        "minute_stats": {
+          "window_start": 5040000,
+          "response_time_sum": 5465,
+          "avg_response_time": 683.125,
+          "p95_response_time": 945,
+          "p99_response_time": 945,
+          "status_counts": {
+            "200": 4,
+            "503": 4
+          },
+          "request_ids": [
+            757,
+            758,
+            759,
+            760,
+            761,
+            762,
+            763,
+            764
+          ]
+        }
+      }
+    }
+  ],
+  "raw_sha256": {
+    "journal.jsonl": "beeea54185552c6bc15a0077faf80a7075fc5a1a36fa8840711d38166e5949a7",
+    "records.jsonl": "4ee865e01fdc7812633a7cb7386bb250cef97c4f1768e8f4972ce8a81b1beb2e",
+    "deliveries.jsonl": "a2e7a5326f8f90c63566b7e9d4539da72b6567b8da2135e89df51163020ded0a"
+  }
+}

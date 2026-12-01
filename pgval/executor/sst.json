@@ -1,0 +1,7 @@
+{
+  "topology": "pgval_flink_sst",
+  "input": "click",
+  "output": "output",
+  "late": "lateOutput",
+  "jobs": [{"service": "jobmanager", "window": "Window", "watermark_offset_ms": -1}]
+}

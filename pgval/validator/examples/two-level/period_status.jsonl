@@ -1,0 +1,2 @@
+{"window_start":0,"failed_minute_count":2,"alert_level":"crit","avg_response_time":40.0,"max_p99_response_time":160,"minute_windows":[0,60000,540000]}
+{"window_start":600000,"failed_minute_count":0,"alert_level":"ok","avg_response_time":70.0,"max_p99_response_time":70,"minute_windows":[600000]}

@@ -1,0 +1,135 @@
+{
+  "schema_version": 2,
+  "topology": "pgval_flink_two_level",
+  "window_ms": 60000,
+  "period_ms": 600000,
+  "allowed_lateness_ms": 0,
+  "processing_guarantee": "e1",
+  "evaluate_until_ms": 1200000,
+  "alert": {
+    "condition": {
+      "all": [
+        {
+          "any": [
+            {
+              "metric": "avg_response_time",
+              "op": ">=",
+              "value": 3002399751580331
+            },
+            {
+              "metric": "status_counts.500",
+              "op": "==",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "metric": "request_count",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "m": 1,
+    "n": 2
+  },
+  "input": {
+    "topic": "request"
+  },
+  "completion": {
+    "type": "advance_watermarks_all_partitions",
+    "requires_executor_confirmation": true
+  },
+  "actions": [
+    {
+      "id": "publish-main",
+      "type": "publish",
+      "trigger": {
+        "type": "test_start"
+      },
+      "topic": "request",
+      "rate_per_second": 10,
+      "events": [
+        {
+          "id": 101,
+          "timestamp": "1970-01-01T00:00:00.000",
+          "error_code": 200,
+          "response_time": 9007199254740993
+        },
+        {
+          "id": 102,
+          "timestamp": "1970-01-01T00:00:00.001",
+          "error_code": 200,
+          "response_time": 0
+        },
+        {
+          "id": 103,
+          "timestamp": "1970-01-01T00:00:00.002",
+          "error_code": 200,
+          "response_time": 0
+        },
+        {
+          "id": 3,
+          "timestamp": "1970-01-01T00:01:00.000",
+          "error_code": 500,
+          "response_time": 20
+        },
+        {
+          "id": 4,
+          "timestamp": "1970-01-01T00:01:15.000",
+          "error_code": 503,
+          "response_time": 40
+        },
+        {
+          "id": 5,
+          "timestamp": "1970-01-01T00:09:00.000",
+          "error_code": 500,
+          "response_time": 8
+        },
+        {
+          "id": 6,
+          "timestamp": "1970-01-01T00:09:30.000",
+          "error_code": 502,
+          "response_time": 12
+        },
+        {
+          "id": 7,
+          "timestamp": "1970-01-01T00:09:59.999",
+          "error_code": 503,
+          "response_time": 160
+        },
+        {
+          "id": 8,
+          "timestamp": "1970-01-01T00:10:00.000",
+          "error_code": 404,
+          "response_time": 70
+        }
+      ]
+    },
+    {
+      "id": "publish-tail",
+      "type": "publish",
+      "trigger": {
+        "type": "action",
+        "action_id": "publish-main",
+        "phase": "completed"
+      },
+      "topic": "request",
+      "rate_per_second": 1,
+      "events": [
+        {
+          "id": 9,
+          "timestamp": "1970-01-01T00:21:00.001",
+          "error_code": 200,
+          "response_time": 1
+        },
+        {
+          "id": 10,
+          "timestamp": "1970-01-01T00:22:00.001",
+          "error_code": 200,
+          "response_time": 1
+        }
+      ]
+    }
+  ]
+}

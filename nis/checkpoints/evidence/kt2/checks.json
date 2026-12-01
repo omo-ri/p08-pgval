@@ -1,0 +1,491 @@
+{
+  "manual": {
+    "run_id": "p08-kt2-0b59b747b614",
+    "plan_sha256": "3dffddd03de4ebfbda48f2fae15b597ab839537e5c7c84d54abef8c575b00a08",
+    "validation": {
+      "processing_guarantee": "e1",
+      "levels": {
+        "minute_stats": {
+          "status": "pass",
+          "strict_output_match": true,
+          "expected_results": 4,
+          "observed_results": 4,
+          "ignored_tail_results": 1,
+          "correct_results": 4,
+          "correct_result_fraction": 1.0,
+          "permitted_repeated_results": 0,
+          "missing_contributions": 0,
+          "extra_contributions": 0,
+          "issues": []
+        },
+        "period_status": {
+          "status": "pass",
+          "strict_output_match": true,
+          "expected_results": 2,
+          "observed_results": 2,
+          "ignored_tail_results": 0,
+          "correct_results": 2,
+          "correct_result_fraction": 1.0,
+          "permitted_repeated_results": 0,
+          "missing_contributions": 0,
+          "extra_contributions": 0,
+          "issues": []
+        }
+      },
+      "scope": "committed minute_stats and period_status for the evaluated windows",
+      "fault_execution": "not_requested"
+    },
+    "completion": {
+      "jobs": [
+        {
+          "watermark": {
+            "required": 1259999,
+            "subtasks": [
+              {
+                "id": "0.currentInputWatermark",
+                "value": "1260000"
+              }
+            ],
+            "vertex_id": "a15412324c5bee2c478bcf9456892681",
+            "job_id": "b208caea251cd347bb8a5d88e70b61ac",
+            "observed_unix_ns": 1796161679367460800
+          },
+          "last_triggered_at_observation": 3,
+          "completed_checkpoint": {
+            "id": 4,
+            "status": "COMPLETED",
+            "trigger_timestamp": 1796161679751,
+            "latest_ack_timestamp": 1796161679893,
+            "end_to_end_duration": 142
+          },
+          "final_attempt": {
+            "attempt": 0,
+            "status": "RUNNING",
+            "start-time": 1796161656893,
+            "taskmanager-id": "172.25.0.8:37123-106261"
+          },
+          "service": "jobmanager"
+        },
+        {
+          "watermark": {
+            "required": 1199999,
+            "subtasks": [
+              {
+                "id": "0.currentInputWatermark",
+                "value": "1199999"
+              }
+            ],
+            "vertex_id": "9d4fa07eedf324b08743281f289c02f9",
+            "job_id": "e703b0d5aaf1bb37cd4cdf4a918a79fd",
+            "observed_unix_ns": 1796161681939468600
+          },
+          "last_triggered_at_observation": 4,
+          "completed_checkpoint": {
+            "id": 5,
+            "status": "COMPLETED",
+            "trigger_timestamp": 1796161682733,
+            "latest_ack_timestamp": 1796161682922,
+            "end_to_end_duration": 189
+          },
+          "final_attempt": {
+            "attempt": 0,
+            "status": "RUNNING",
+            "start-time": 1796161656731,
+            "taskmanager-id": "172.25.0.5:44935-17fc84"
+          },
+          "service": "period-manager"
+        }
+      ],
+      "kafka": {
+        "log_end": {
+          "request": 10,
+          "minute_stats": 6,
+          "period_status": 3
+        },
+        "last_stable_offset": {
+          "request": 10,
+          "minute_stats": 6,
+          "period_status": 3
+        },
+        "consumer_eof": {
+          "minute_stats": 6,
+          "period_status": 3,
+          "request": 10
+        },
+        "isolation_level": "read_committed",
+        "partition": 0,
+        "unix_ns": 1796161685032000000,
+        "monotonic_ns": 1624720984000000
+      }
+    },
+    "minute_stats": [
+      {
+        "window_start": 0,
+        "response_time_sum": 40,
+        "avg_response_time": 20.0,
+        "p95_response_time": 30,
+        "p99_response_time": 30,
+        "status_counts": {
+          "200": 1,
+          "503": 1
+        },
+        "request_ids": [
+          1,
+          2
+        ]
+      },
+      {
+        "window_start": 60000,
+        "response_time_sum": 60,
+        "avg_response_time": 30.0,
+        "p95_response_time": 40,
+        "p99_response_time": 40,
+        "status_counts": {
+          "500": 1,
+          "503": 1
+        },
+        "request_ids": [
+          3,
+          4
+        ]
+      },
+      {
+        "window_start": 540000,
+        "response_time_sum": 180,
+        "avg_response_time": 60.0,
+        "p95_response_time": 160,
+        "p99_response_time": 160,
+        "status_counts": {
+          "500": 1,
+          "502": 1,
+          "503": 1
+        },
+        "request_ids": [
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "window_start": 600000,
+        "response_time_sum": 70,
+        "avg_response_time": 70.0,
+        "p95_response_time": 70,
+        "p99_response_time": 70,
+        "status_counts": {
+          "404": 1
+        },
+        "request_ids": [
+          8
+        ]
+      }
+    ],
+    "period_status": [
+      {
+        "window_start": 0,
+        "failed_minute_count": 2,
+        "alert_level": "crit",
+        "avg_response_time": 40.0,
+        "max_p99_response_time": 160,
+        "minute_windows": [
+          0,
+          60000,
+          540000
+        ]
+      },
+      {
+        "window_start": 600000,
+        "failed_minute_count": 0,
+        "alert_level": "ok",
+        "avg_response_time": 70.0,
+        "max_p99_response_time": 70,
+        "minute_windows": [
+          600000
+        ]
+      }
+    ]
+  },
+  "compound_alert": {
+    "run_id": "p08-kt2-88679f3ec5c9",
+    "plan_sha256": "7334ac08b6fec524bfd4c209da67572ffd85d7ac8394d183137d96a80b78aed3",
+    "validation": {
+      "processing_guarantee": "e1",
+      "levels": {
+        "minute_stats": {
+          "status": "pass",
+          "strict_output_match": true,
+          "expected_results": 4,
+          "observed_results": 4,
+          "ignored_tail_results": 1,
+          "correct_results": 4,
+          "correct_result_fraction": 1.0,
+          "permitted_repeated_results": 0,
+          "missing_contributions": 0,
+          "extra_contributions": 0,
+          "issues": []
+        },
+        "period_status": {
+          "status": "pass",
+          "strict_output_match": true,
+          "expected_results": 2,
+          "observed_results": 2,
+          "ignored_tail_results": 0,
+          "correct_results": 2,
+          "correct_result_fraction": 1.0,
+          "permitted_repeated_results": 0,
+          "missing_contributions": 0,
+          "extra_contributions": 0,
+          "issues": []
+        }
+      },
+      "scope": "committed minute_stats and period_status for the evaluated windows",
+      "fault_execution": "not_requested"
+    },
+    "completion": {
+      "jobs": [
+        {
+          "watermark": {
+            "required": 1259999,
+            "subtasks": [
+              {
+                "id": "0.currentInputWatermark",
+                "value": "1260000"
+              }
+            ],
+            "vertex_id": "a15412324c5bee2c478bcf9456892681",
+            "job_id": "3fc58993c00836d4352c1b305d64ca72",
+            "observed_unix_ns": 1796164866933679400
+          },
+          "last_triggered_at_observation": 2,
+          "completed_checkpoint": {
+            "id": 3,
+            "status": "COMPLETED",
+            "trigger_timestamp": 1796164869023,
+            "latest_ack_timestamp": 1796164869166,
+            "end_to_end_duration": 143
+          },
+          "final_attempt": {
+            "attempt": 0,
+            "status": "RUNNING",
+            "start-time": 1796164854316,
+            "taskmanager-id": "172.25.0.8:34219-df3542"
+          },
+          "service": "jobmanager"
+        },
+        {
+          "watermark": {
+            "required": 1199999,
+            "subtasks": [
+              {
+                "id": "0.currentInputWatermark",
+                "value": "1259999"
+              }
+            ],
+            "vertex_id": "9d4fa07eedf324b08743281f289c02f9",
+            "job_id": "8653d59b35c29742452b880352329fc5",
+            "observed_unix_ns": 1796164870917273300
+          },
+          "last_triggered_at_observation": 2,
+          "completed_checkpoint": {
+            "id": 3,
+            "status": "COMPLETED",
+            "trigger_timestamp": 1796164871759,
+            "latest_ack_timestamp": 1796164871900,
+            "end_to_end_duration": 141
+          },
+          "final_attempt": {
+            "attempt": 0,
+            "status": "RUNNING",
+            "start-time": 1796164853268,
+            "taskmanager-id": "172.25.0.5:39095-21f5da"
+          },
+          "service": "period-manager"
+        }
+      ],
+      "kafka": {
+        "log_end": {
+          "request": 11,
+          "minute_stats": 6,
+          "period_status": 3
+        },
+        "last_stable_offset": {
+          "request": 11,
+          "minute_stats": 6,
+          "period_status": 3
+        },
+        "consumer_eof": {
+          "minute_stats": 6,
+          "period_status": 3,
+          "request": 11
+        },
+        "isolation_level": "read_committed",
+        "partition": 0,
+        "unix_ns": 1796164872887135900,
+        "monotonic_ns": 1627908843000000
+      }
+    },
+    "minute_stats": [
+      {
+        "window_start": 0,
+        "response_time_sum": 9007199254740993,
+        "avg_response_time": 3002399751580331.0,
+        "p95_response_time": 9007199254740993,
+        "p99_response_time": 9007199254740993,
+        "status_counts": {
+          "200": 3
+        },
+        "request_ids": [
+          101,
+          102,
+          103
+        ]
+      }
+    ],
+    "period_status": [
+      {
+        "window_start": 0,
+        "failed_minute_count": 0,
+        "alert_level": "ok",
+        "avg_response_time": 1125899906842654.0,
+        "max_p99_response_time": 9007199254740993,
+        "minute_windows": [
+          0,
+          60000,
+          540000
+        ]
+      },
+      {
+        "window_start": 600000,
+        "failed_minute_count": 1,
+        "alert_level": "warn",
+        "avg_response_time": 70.0,
+        "max_p99_response_time": 70,
+        "minute_windows": [
+          600000
+        ]
+      }
+    ]
+  },
+  "sst": {
+    "run_id": "p08-kt2-5a2c2c577e81",
+    "plan_sha256": "67a8dcc834d3622ec8825d4fd3bdf1897a91b2dac1c73abbf6d0e83556d4596e",
+    "validation": {
+      "processing_guarantee": "e1",
+      "strict_output_match": true,
+      "permitted_repeated_results": 0,
+      "expected_results": 256,
+      "observed_results": 256,
+      "correct_results": 256,
+      "correct_result_fraction": 1.0,
+      "missing_contributions": 0,
+      "extra_contributions": 0,
+      "issues": [],
+      "limitation": "Validates observable SST outputs only; upstream deduplicates IDs inside aggregates. No end-to-end fault or exactly-once proof.",
+      "late_records": 0,
+      "scope": "observable main output; no fault execution verification",
+      "fault_execution": "not_checked"
+    },
+    "completion": {
+      "jobs": [
+        {
+          "watermark": {
+            "required": 7679999,
+            "subtasks": [
+              {
+                "id": "0.currentInputWatermark",
+                "value": "7680000"
+              }
+            ],
+            "vertex_id": "ea632d67b7d595e5b851708ae9ad79d6",
+            "job_id": "e3a8ea73ea1363883442539d9572f977",
+            "observed_unix_ns": 1796165025111391700
+          },
+          "last_triggered_at_observation": 17,
+          "completed_checkpoint": {
+            "id": 18,
+            "status": "COMPLETED",
+            "trigger_timestamp": 1796165028176,
+            "latest_ack_timestamp": 1796165028315,
+            "end_to_end_duration": 139
+          },
+          "final_attempt": {
+            "attempt": 1,
+            "status": "RUNNING",
+            "start-time": 1796164961684,
+            "taskmanager-id": "172.25.0.2:38519-d53981"
+          },
+          "service": "jobmanager",
+          "restored_checkpoint": {
+            "id": 5,
+            "restore_timestamp": 1796164949318,
+            "is_savepoint": false,
+            "external_path": "file:/checkpoints/e3a8ea73ea1363883442539d9572f977/chk-5"
+          }
+        }
+      ],
+      "kafka": {
+        "log_end": {
+          "click": 1537,
+          "output": 273,
+          "lateOutput": 0
+        },
+        "last_stable_offset": {
+          "click": 1537,
+          "output": 273,
+          "lateOutput": 0
+        },
+        "consumer_eof": {
+          "click": 1537,
+          "lateOutput": 0,
+          "output": 273
+        },
+        "isolation_level": "read_committed",
+        "partition": 0,
+        "unix_ns": 1796165030359637300,
+        "monotonic_ns": 1628066312000000
+      }
+    }
+  },
+  "negative_controls": [
+    {
+      "case": "missing-input",
+      "modified_topic": "click",
+      "expected": "invalid_input",
+      "observed": "invalid_input"
+    },
+    {
+      "case": "wrong-sst-output-type",
+      "modified_topic": "output",
+      "expected": "fail",
+      "observed": "fail"
+    },
+    {
+      "case": "missing-output-field",
+      "modified_topic": "period_status",
+      "expected": "fail",
+      "observed": "fail"
+    },
+    {
+      "case": "compensating-request",
+      "modified_topic": "minute_stats",
+      "expected": "fail",
+      "observed": "fail"
+    },
+    {
+      "case": "compensating-minute",
+      "modified_topic": "period_status",
+      "expected": "fail",
+      "observed": "fail"
+    },
+    {
+      "case": "unconfirmed-collection",
+      "modified_topic": null,
+      "expected": "incomplete",
+      "observed": "incomplete"
+    }
+  ],
+  "python_tests": {
+    "passed": 60
+  },
+  "posix_probe": "PASS: Flink UID 9999 wrote both stage files and UID 1000 read both with umask 077."
+}

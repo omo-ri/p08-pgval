@@ -1,0 +1,4 @@
+{"window_start":0,"status_counts":{"200":1,"503":1},"response_time_sum":40,"avg_response_time":20.0,"p95_response_time":30,"p99_response_time":30,"request_ids":[1,2]}
+{"window_start":60000,"status_counts":{"500":1,"503":1},"response_time_sum":60,"avg_response_time":30.0,"p95_response_time":40,"p99_response_time":40,"request_ids":[3,4]}
+{"window_start":540000,"status_counts":{"500":1,"502":1,"503":1},"response_time_sum":180,"avg_response_time":60.0,"p95_response_time":160,"p99_response_time":160,"request_ids":[5,6,7]}
+{"window_start":600000,"status_counts":{"404":1},"response_time_sum":70,"avg_response_time":70.0,"p95_response_time":70,"p99_response_time":70,"request_ids":[8]}
