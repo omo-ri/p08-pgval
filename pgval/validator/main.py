@@ -3,7 +3,7 @@ import argparse
 from collections import Counter, defaultdict
 import json
 from pathlib import Path
-from pgval.plan import TWO_LEVEL_TOPOLOGY, planned_events
+from pgval.plan import TWO_LEVEL_TOPOLOGY, input_key_field, planned_events
 from pgval.validator import two_level, two_level_check
 from pgval.validator.records import formatted, read, read_records, timestamp
 
@@ -110,10 +110,7 @@ def validate(expected, actual, complete, guarantee='e1'):
                 limitation='Validates observable SST outputs only; upstream deduplicates IDs inside aggregates. No end-to-end fault or exactly-once proof.')
 
 
-def _validate_sst(plan, inputs, args):
-    if not args.outputs or args.minute_stats or args.period_status:
-        raise ValueError('SST requires --outputs and optionally --late-outputs')
-    expected = oracle(inputs, plan)
+def _validate_sst(plan, expected, args):
     result = validate(expected, read_records(args.outputs), args.complete, plan.get('processing_guarantee', 'e1'))
     result['late_records'] = None
     if args.late_outputs:
@@ -127,10 +124,7 @@ def _validate_sst(plan, inputs, args):
     return result
 
 
-def _validate_two_level(plan, inputs, args):
-    if not (args.minute_stats and args.period_status) or args.outputs or args.late_outputs:
-        raise ValueError('two-level outputs require --minute-stats and --period-status')
-    expected = two_level.aggregate_requests(plan, inputs)
+def _validate_two_level(plan, expected, args):
     result = two_level_check.validate(
         expected, read_records(args.minute_stats, 'window_start'), read_records(args.period_status, 'window_start'),
         horizon=plan['evaluate_until_ms'], complete=args.complete, guarantee=plan['processing_guarantee'])
@@ -166,14 +160,33 @@ def main(argv=None):
             inputs = read_records(args.inputs)
         else:
             raise ValueError('Unsupported plan version or missing --inputs for legacy v1')
-        key_field = plan['input'].get('key_field', 'id') if is_two_level else 'page'
+        key_field = input_key_field(plan) if version == 2 else 'page'
         if version == 2 and args.inputs and _record_counts(inputs) != _record_counts(read_records(args.inputs, key_field)):
             raise ValueError('Submission log differs from planned publications')
         if args.observed_inputs:
             observed = read_records(args.observed_inputs, key_field)
             if _record_counts(inputs) != _record_counts(observed):
                 raise ValueError('Broker-observed input differs from submitted input; reconcile delivery before evaluating application output')
-        result = _validate_two_level(plan, inputs, args) if is_two_level else _validate_sst(plan, inputs, args)
+        if is_two_level:
+            if not (args.minute_stats and args.period_status) or args.outputs or args.late_outputs:
+                raise ValueError('two-level outputs require --minute-stats and --period-status')
+            expected = two_level.aggregate_requests(plan, inputs)
+        else:
+            if not args.outputs or args.minute_stats or args.period_status:
+                raise ValueError('SST requires --outputs and optionally --late-outputs')
+            expected = oracle(inputs, plan)
+    except (ValueError, KeyError, TypeError, OSError, OverflowError) as error:
+        result = dict(status='invalid_input', error=str(error))
+    else:
+        try:
+            evaluate = _validate_two_level if is_two_level else _validate_sst
+            result = evaluate(plan, expected, args)
+        except OSError as error:
+            result = dict(status='incomplete', issues=[dict(error='unavailable_output_log', detail=str(error))])
+        except (ValueError, KeyError, TypeError, OverflowError) as error:
+            result = dict(status='fail' if args.complete else 'incomplete',
+                          strict_output_match=False if args.complete else None,
+                          issues=[dict(error='malformed_application_output', detail=str(error))])
         result['fault_execution'] = ('unspecified_legacy_plan' if version == 1 else
                                      'not_checked' if any(a.get('type') == 'fault' for a in plan['actions']) else 'not_requested')
         result['sources'] = dict(plan=args.plan, inputs=args.inputs, observed_inputs=args.observed_inputs)
@@ -181,10 +194,8 @@ def main(argv=None):
             result['sources'].update(minute_stats=args.minute_stats, period_status=args.period_status)
         else:
             result['sources'].update(outputs=args.outputs, late_outputs=args.late_outputs)
-    except (ValueError, KeyError, TypeError, OSError, OverflowError) as error:
-        result = dict(status='invalid_input', error=str(error))
-    Path(args.report).write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
-    print(json.dumps(result, ensure_ascii=False))
+    Path(args.report).write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps(result))
     return 0 if result['status'] == 'pass' else 1
 
 if __name__ == '__main__':

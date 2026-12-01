@@ -129,15 +129,15 @@
 <rect x="366.0" y="318" width="88.0" height="52" rx="7" fill="#fef3c7" stroke="#d99a06" stroke-width="1.6"/>
 <text x="410.0" y="338" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">минута 2</text>
 <text x="410.0" y="359" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">5xx: 2</text>
-<text x="410.0" y="386" font-size="12" fill="#d99a06" text-anchor="middle" font-weight="bold">warn</text>
+<text x="410.0" y="386" font-size="12" fill="#d99a06" text-anchor="middle" font-weight="bold">нарушение</text>
 <rect x="462.0" y="318" width="88.0" height="52" rx="7" fill="#dcfce7" stroke="#22a35a" stroke-width="1.6"/>
 <text x="506.0" y="338" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">минута 3</text>
 <text x="506.0" y="359" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">5xx: 0</text>
 <text x="506.0" y="386" font-size="12" fill="#22a35a" text-anchor="middle" font-weight="bold">ok</text>
-<rect x="558.0" y="318" width="88.0" height="52" rx="7" fill="#fee2e2" stroke="#dc3b3b" stroke-width="1.6"/>
+<rect x="558.0" y="318" width="88.0" height="52" rx="7" fill="#fef3c7" stroke="#d99a06" stroke-width="1.6"/>
 <text x="602.0" y="338" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">минута 4</text>
 <text x="602.0" y="359" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">5xx: 4</text>
-<text x="602.0" y="386" font-size="12" fill="#dc3b3b" text-anchor="middle" font-weight="bold">critical</text>
+<text x="602.0" y="386" font-size="12" fill="#d99a06" text-anchor="middle" font-weight="bold">нарушение</text>
 <rect x="654.0" y="318" width="88.0" height="52" rx="7" fill="#dcfce7" stroke="#22a35a" stroke-width="1.6"/>
 <text x="698.0" y="338" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">минута 5</text>
 <text x="698.0" y="359" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">5xx: 1</text>
@@ -149,7 +149,7 @@
 <rect x="846.0" y="318" width="88.0" height="52" rx="7" fill="#fef3c7" stroke="#d99a06" stroke-width="1.6"/>
 <text x="890.0" y="338" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">минута 7</text>
 <text x="890.0" y="359" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">5xx: 3</text>
-<text x="890.0" y="386" font-size="12" fill="#d99a06" text-anchor="middle" font-weight="bold">warn</text>
+<text x="890.0" y="386" font-size="12" fill="#d99a06" text-anchor="middle" font-weight="bold">нарушение</text>
 <rect x="942.0" y="318" width="88.0" height="52" rx="7" fill="#dcfce7" stroke="#22a35a" stroke-width="1.6"/>
 <text x="986.0" y="338" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">минута 8</text>
 <text x="986.0" y="359" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">5xx: 0</text>
@@ -161,7 +161,7 @@
 <path d="M174,396 L174,404 L1126.0,404 L1126.0,396" fill="none" stroke="#9ca3af" stroke-width="1.6"/>
 <line x1="650.0" y1="404" x2="650.0" y2="440" stroke="#9ca3af" stroke-width="1.8" marker-end="url(#arr)"/>
 <rect x="174" y="444" width="952.0" height="62" rx="9" fill="#e8f1fd" stroke="#3b7dd8" stroke-width="1.6"/>
-<text x="650.0" y="470" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="normal">минуты 0–10</text>
-<text x="650.0" y="494" font-size="15" fill="#1f2937" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold" fill="#d99a06">warn 2</tspan>  ·  <tspan font-weight="bold" fill="#dc3b3b">critical 1</tspan>  ·  среднее время ответа 187,36 мс  ·  худший p99 за минуту 840 мс</text>
-<text x="1130" y="545" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal">Правило: 5xx ≤ n — ok, n &lt; 5xx ≤ m — warn, 5xx &gt; m — critical</text>
+<text x="650.0" y="470" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="normal">минуты 0–9</text>
+<text x="650.0" y="494" font-size="15" fill="#1f2937" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold" fill="#a16500">3 нарушившие минуты</tspan>  ·  <tspan font-weight="bold" fill="#dc3b3b">crit</tspan>  ·  среднее время ответа 187,36 мс  ·  худший минутный p99 840 мс</text>
+<text x="1130" y="545" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal">Условие минуты 5xx ≤ 1 · пороги периода m=1, n=2</text>
 </svg>

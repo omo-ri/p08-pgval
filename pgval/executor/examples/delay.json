@@ -1,0 +1,11 @@
+[
+  {
+    "id": "delay-minute-kafka",
+    "type": "fault",
+    "trigger": {"type": "action", "action_id": "publish-main", "phase": "started", "delay_ms": 16000},
+    "scenario": "network_delay",
+    "target": "minute-kafka",
+    "duration_ms": 5000,
+    "parameters": {"latency_ms": 250}
+  }
+]

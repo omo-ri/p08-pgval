@@ -2,6 +2,17 @@
 import math
 
 TWO_LEVEL_TOPOLOGY = 'pgval_flink_two_level'
+SST_EVENT_FIELDS = frozenset(('id', 'page', 'timestamp'))
+REQUEST_FIELDS = frozenset(('id', 'timestamp', 'error_code', 'response_time'))
+
+
+def input_key_field(plan):
+    two_level = plan.get('topology') == TWO_LEVEL_TOPOLOGY
+    fields = REQUEST_FIELDS if two_level else SST_EVENT_FIELDS
+    field = plan['input'].get('key_field', 'id' if two_level else 'page')
+    if not isinstance(field, str) or field not in fields:
+        raise ValueError(f'Kafka input key field must name an event field: {field!r}')
+    return field
 
 
 def _number(value, name, positive=False):
@@ -11,14 +22,14 @@ def _number(value, name, positive=False):
 
 def _check_event(event, topology):
     if topology == TWO_LEVEL_TOPOLOGY:
-        if not isinstance(event, dict) or set(event) != {'id', 'timestamp', 'error_code', 'response_time'}:
+        if not isinstance(event, dict) or event.keys() != REQUEST_FIELDS:
             raise ValueError('request must contain exactly id, timestamp, error_code, response_time')
         if any(type(event[field]) is not int for field in ('id', 'error_code', 'response_time')):
             raise ValueError('request id, error_code and response_time must be integers')
         if not isinstance(event['timestamp'], str) or event['response_time'] < 0:
             raise ValueError('request requires a timestamp string and nonnegative response_time')
     else:
-        if not isinstance(event, dict) or set(event) != {'id', 'page', 'timestamp'}:
+        if not isinstance(event, dict) or event.keys() != SST_EVENT_FIELDS:
             raise ValueError('event must contain exactly id, page, timestamp')
         if type(event['id']) is not int or not isinstance(event['page'], str) or not isinstance(event['timestamp'], str):
             raise ValueError('invalid event field type')

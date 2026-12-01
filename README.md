@@ -47,8 +47,8 @@ docker compose -f pgval/compose.yaml run --rm generator \
 
 Результат — `runs/sst-001/plan.json` с параметрами, событиями и действиями.
 [Формат плана v2](pgval/PLAN.md), [добавление описаний отказов](pgval/generator/README.md#план-с-отказом),
-[запуск валидатора](pgval/validator/README.md). Исполнение v2 подключает разработчик
-исполнителя. Прототипы `pgval` работают отдельно от скриптов приложения.
+[запуск валидатора](pgval/validator/README.md). План v2 можно выполнить на живом стенде
+командой `python -m pgval.executor kafka`. [Команды для SST](pgval/executor/KAFKA.md)
 При недоступном Docker-сокете см. [запуск через sudo](pgval/validator/README.md#доступ-к-docker).
 
 ## Проверка двухуровневых окон
@@ -68,10 +68,32 @@ python3 -m pgval.validator --plan "$example/plan.json" \
 передайте два журнала Kafka исполнителя и добавьте `--observed-inputs` с журналом `request`.
 [Допущения о плане](pgval/PLAN.md#рабочий-контракт-двухуровневых-окон) · [Чтение отчёта](pgval/validator/README.md#проверка-двухуровневых-окон)
 
+## Сквозной запуск КТ-2
+
+Тот же ручной план можно выполнить на живом стенде. Из корня репозитория в Bash с Python 3.12 и Docker Compose 2.24.4+ выполните:
+
+```bash
+python3 -m pip install -r pgval/executor/requirements.txt
+bash pgval/app/job/build.sh http
+python3 -m pgval.executor kafka --profile pgval/app/http-profile.json \
+  --plan pgval/validator/examples/two-level/plan.json --out runs/kt2-hand
+python3 -m pgval.executor.audit --run runs/kt2-hand
+```
+
+Файл `runs/kt2-hand/validation.json` содержит вердикты для 4 измеряемых минут и 2 периодов. Исполнитель сохраняет фактический вход, подтверждённый выход, журнал отказов и подтверждение финализации. Для сравнительной серии укажите новый каталог запуска.
+
+```bash
+python3 -u -m pgval.experiments.kt2_series --out runs/kt2-series --seeds 11 22 33
+python3 -m pgval.experiments.kt2_results --series runs/kt2-series --out runs/kt2-tables
+```
+
+[Результаты КТ-2](nis/checkpoints/02.md) · [Описание выходов Flink](docs/topology-two-level.md) · [Файлы исполнителя](pgval/executor/KAFKA.md)
+
 ## Навигация
 
 - [Описание проекта](nis/project.md)
 - [План эксперимента](nis/experiment-plan.md)
 - [Контрольная точка 1](nis/checkpoints/01.md)
+- [Контрольная точка 2](nis/checkpoints/02.md)
 - [Требования курса](requirements/README.md)
 - [pgval/](pgval/README.md) — приложение и baseline, прототипы исполнителя, генератора и валидатора.
