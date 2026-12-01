@@ -51,6 +51,23 @@ docker compose -f pgval/compose.yaml run --rm generator \
 исполнителя. Прототипы `pgval` работают отдельно от скриптов приложения.
 При недоступном Docker-сокете см. [запуск через sudo](pgval/validator/README.md#доступ-к-docker).
 
+## Проверка двухуровневых окон
+
+Из корня репозитория запустите чекер на плане v2 и двух выходах, рассчитанных вручную.
+Для примера достаточно Python 3.12.
+
+```bash
+example=pgval/validator/examples/two-level
+mkdir -p reports
+python3 -m pgval.validator --plan "$example/plan.json" \
+  --minute-stats "$example/minute_stats.jsonl" --period-status "$example/period_status.jsonl" \
+  --complete --report reports/two-level-example.json
+```
+
+Ожидается `pass` для 4 минутных и 2 десятиминутных окон. Для проверки прогона на стенде
+передайте два журнала Kafka исполнителя и добавьте `--observed-inputs` с журналом `request`.
+[Допущения о плане](pgval/PLAN.md#рабочий-контракт-двухуровневых-окон) · [Чтение отчёта](pgval/validator/README.md#проверка-двухуровневых-окон)
+
 ## Навигация
 
 - [Описание проекта](nis/project.md)
