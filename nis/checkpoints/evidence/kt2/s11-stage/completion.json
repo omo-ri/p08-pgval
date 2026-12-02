@@ -1,0 +1,89 @@
+{
+  "jobs": [
+    {
+      "watermark": {
+        "required": 36059999,
+        "subtasks": [
+          {
+            "id": "0.currentInputWatermark",
+            "value": "36060000"
+          }
+        ],
+        "vertex_id": "a15412324c5bee2c478bcf9456892681",
+        "job_id": "e8970422d2ae5a6c94eb81dc679fb03a",
+        "observed_unix_ns": 1796162808139094100
+      },
+      "last_triggered_at_observation": 25,
+      "completed_checkpoint": {
+        "id": 26,
+        "status": "COMPLETED",
+        "trigger_timestamp": 1796162810641,
+        "latest_ack_timestamp": 1796162810770,
+        "end_to_end_duration": 129
+      },
+      "final_attempt": {
+        "attempt": 1,
+        "status": "RUNNING",
+        "start-time": 1796162712295,
+        "taskmanager-id": "172.25.0.6:44633-d30eca"
+      },
+      "service": "jobmanager",
+      "restored_checkpoint": {
+        "id": 5,
+        "restore_timestamp": 1796162699664,
+        "is_savepoint": false,
+        "external_path": "file:/checkpoints/e8970422d2ae5a6c94eb81dc679fb03a/chk-5"
+      }
+    },
+    {
+      "watermark": {
+        "required": 35999999,
+        "subtasks": [
+          {
+            "id": "0.currentInputWatermark",
+            "value": "35999999"
+          }
+        ],
+        "vertex_id": "9d4fa07eedf324b08743281f289c02f9",
+        "job_id": "1747d4dc35bec3cff9cf2d04563f7dc8",
+        "observed_unix_ns": 1796162813721722200
+      },
+      "last_triggered_at_observation": 28,
+      "completed_checkpoint": {
+        "id": 29,
+        "status": "COMPLETED",
+        "trigger_timestamp": 1796162814508,
+        "latest_ack_timestamp": 1796162814638,
+        "end_to_end_duration": 130
+      },
+      "final_attempt": {
+        "attempt": 0,
+        "status": "RUNNING",
+        "start-time": 1796162665549,
+        "taskmanager-id": "172.25.0.5:42195-eb8401"
+      },
+      "service": "period-manager"
+    }
+  ],
+  "kafka": {
+    "log_end": {
+      "request": 5402,
+      "minute_stats": 629,
+      "period_status": 81
+    },
+    "last_stable_offset": {
+      "request": 5402,
+      "minute_stats": 629,
+      "period_status": 81
+    },
+    "consumer_eof": {
+      "minute_stats": 629,
+      "period_status": 81,
+      "request": 5402
+    },
+    "isolation_level": "read_committed",
+    "partition": 0,
+    "unix_ns": 1796162816824603400,
+    "monotonic_ns": 1625852781000000
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "condition": {
+    "metric": "status_counts.5xx",
+    "op": "<=",
+    "value": 1
+  },
+  "m": 1,
+  "n": 2
+}
