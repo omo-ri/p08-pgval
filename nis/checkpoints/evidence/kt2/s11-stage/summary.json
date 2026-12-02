@@ -1,0 +1,48 @@
+{
+  "run_id": "p08-kt2-7f62af413fd9",
+  "plan_sha256": "bf389f6d696154ad0e71c2f7c4737a3f334eeeb0ea0d50b3be1b03f5b4bf00f0",
+  "topology": "pgval_flink_two_level",
+  "execution": "completed",
+  "faults_confirmed": [
+    "restart-at-minute"
+  ],
+  "validation": {
+    "status": "pass",
+    "exit_code": 0
+  },
+  "jobs": [
+    {
+      "job_id": "e8970422d2ae5a6c94eb81dc679fb03a",
+      "name": "PGVal HTTP minute e1",
+      "window_vertex": "a15412324c5bee2c478bcf9456892681",
+      "operator": "http-minute-window",
+      "parallelism": 1,
+      "initial_checkpoint": 1,
+      "initial_attempt": {
+        "attempt": 0,
+        "status": "RUNNING",
+        "start-time": 1796162667094,
+        "taskmanager-id": "172.25.0.8:35855-414b89"
+      }
+    },
+    {
+      "job_id": "1747d4dc35bec3cff9cf2d04563f7dc8",
+      "name": "PGVal HTTP period e1",
+      "window_vertex": "9d4fa07eedf324b08743281f289c02f9",
+      "operator": "http-period-window",
+      "parallelism": 1,
+      "initial_checkpoint": 1,
+      "initial_attempt": {
+        "attempt": 0,
+        "status": "RUNNING",
+        "start-time": 1796162665549,
+        "taskmanager-id": "172.25.0.5:42195-eb8401"
+      }
+    }
+  ],
+  "images": {
+    "apache/flink:1.17.1-java11": "sha256:edfda73ffaf6717e1e118c3aa06689d99595d75329a32588630cb9e29905bcfc",
+    "apache/kafka:3.7.0": "sha256:41c20d65b0a2180b9deca056d47540771752e69fe9225d5748dd65a25a9675d7",
+    "ghcr.io/shopify/toxiproxy:2.9.0": "sha256:b44c283298cea49e2defaba1b3028783798346f2a926684e3a345fd8441af3b8"
+  }
+}

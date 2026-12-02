@@ -1,0 +1,11 @@
+[
+  {
+    "id": "restart-at-minute",
+    "type": "fault",
+    "trigger": {"type": "signal", "name": "before_minute_emit", "timeout_ms": 100000},
+    "scenario": "process_restart",
+    "target": "taskmanager",
+    "duration_ms": 5000,
+    "parameters": {"window_start": 5040000}
+  }
+]

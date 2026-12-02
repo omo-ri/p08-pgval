@@ -1,0 +1,41 @@
+{
+  "status": "pass",
+  "processing_guarantee": "e1",
+  "levels": {
+    "minute_stats": {
+      "status": "pass",
+      "strict_output_match": true,
+      "expected_results": 600,
+      "observed_results": 600,
+      "ignored_tail_results": 1,
+      "correct_results": 600,
+      "correct_result_fraction": 1.0,
+      "permitted_repeated_results": 0,
+      "missing_contributions": 0,
+      "extra_contributions": 0,
+      "issues": []
+    },
+    "period_status": {
+      "status": "pass",
+      "strict_output_match": true,
+      "expected_results": 60,
+      "observed_results": 60,
+      "ignored_tail_results": 0,
+      "correct_results": 60,
+      "correct_result_fraction": 1.0,
+      "permitted_repeated_results": 0,
+      "missing_contributions": 0,
+      "extra_contributions": 0,
+      "issues": []
+    }
+  },
+  "scope": "committed minute_stats and period_status for the evaluated windows",
+  "fault_execution": "not_checked",
+  "sources": {
+    "plan": "plan.json",
+    "inputs": null,
+    "observed_inputs": "request.jsonl",
+    "minute_stats": "minute_stats.jsonl",
+    "period_status": "period_status.jsonl"
+  }
+}

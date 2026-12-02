@@ -1,0 +1,16 @@
+{
+  "topology": "pgval_flink_two_level",
+  "input": "request",
+  "intermediate": "minute_stats",
+  "output": "period_status",
+  "delay_link": "minute-kafka",
+  "compose": ["http-compose.yaml"],
+  "required_fields": {
+    "minute_stats": ["window_start", "status_counts", "response_time_sum", "avg_response_time", "p95_response_time", "p99_response_time", "request_ids"],
+    "period_status": ["window_start", "failed_minute_count", "alert_level", "avg_response_time", "max_p99_response_time", "minute_windows"]
+  },
+  "jobs": [
+    {"service": "jobmanager", "window": "http-minute-window", "watermark_offset_ms": 59999},
+    {"service": "period-manager", "window": "http-period-window", "watermark_offset_ms": -1}
+  ]
+}

@@ -1,0 +1,79 @@
+services:
+  kafka:
+    environment:
+      KAFKA_LISTENERS: INSIDE://:9092,CONTROLLER://:9093,EXTERNAL://:19092,MINUTE://:29093
+      KAFKA_ADVERTISED_LISTENERS: INSIDE://kafka:9092,EXTERNAL://127.0.0.1:${PGVAL_PORT:?},MINUTE://kafka-proxy:19093
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INSIDE:PLAINTEXT,CONTROLLER:PLAINTEXT,EXTERNAL:PLAINTEXT,MINUTE:PLAINTEXT
+  kafka-proxy:
+    image: ghcr.io/shopify/toxiproxy:2.9.0
+    command: ["-host", "0.0.0.0", "-config", "/config/proxy.json"]
+    ports:
+      - "127.0.0.1::8474"
+    volumes:
+      - ./http-proxy.json:/config/proxy.json:ro
+  taskmanager:
+    volumes:
+      - "${PGVAL_GATE_DIR:?}:/pgval-gate"
+    environment:
+      PGVAL_RUN_ID: "${PGVAL_RUN_ID:?}"
+  topics:
+    command:
+      - |
+        set -e
+        for t in request minute_stats period_status; do
+          /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic $$t --partitions 1 --replication-factor 1
+        done
+  submit:
+    command:
+      - |
+        exec flink run -d -m jobmanager:8081 --class p08.http.HttpJob /jobs/kt2-http.jar --stage minute --kafka kafka-proxy:19093 --pg ${PG:-e1}
+  period-manager:
+    image: apache/flink:1.17.1-java11
+    command: jobmanager
+    ports:
+      - "127.0.0.1::8081"
+    environment: &period
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: period-manager
+        jobmanager.memory.process.size: 1g
+        taskmanager.memory.process.size: 1536m
+        taskmanager.numberOfTaskSlots: 1
+        parallelism.default: 1
+        state.checkpoints.dir: file:///checkpoints
+        state.checkpoints.num-retained: 5
+        restart-strategy: fixed-delay
+        restart-strategy.fixed-delay.attempts: 20
+        restart-strategy.fixed-delay.delay: 1s
+        heartbeat.interval: 1000
+        heartbeat.timeout: 3000
+    healthcheck:
+      test: curl -sf localhost:8081/overview
+      interval: 2s
+      timeout: 5s
+      retries: 45
+    volumes:
+      - checkpoints:/checkpoints
+    depends_on:
+      checkpoints-init:
+        condition: service_completed_successfully
+  period-worker:
+    image: apache/flink:1.17.1-java11
+    command: taskmanager
+    environment: *period
+    volumes:
+      - checkpoints:/checkpoints
+    depends_on: [period-manager]
+  period-submit:
+    image: apache/flink:1.17.1-java11
+    entrypoint: ["flink", "run", "-d", "-m", "period-manager:8081", "--class", "p08.http.HttpJob"]
+    command: ["/jobs/kt2-http.jar", "--stage", "period", "--pg", "${PG:-e1}", "--alert-file", "/pgval-config/alert.json"]
+    volumes:
+      - ./target:/jobs:ro
+      - "${PGVAL_GATE_DIR:?}:/pgval-config:ro"
+    depends_on:
+      topics:
+        condition: service_completed_successfully
+      period-manager:
+        condition: service_healthy
+      period-worker:
+        condition: service_started

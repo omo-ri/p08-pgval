@@ -360,11 +360,20 @@ def run(scenario, out):
 
 def main():
     parser = argparse.ArgumentParser()
-    command = parser.add_subparsers(dest="action", required=True).add_parser("run")
+    commands = parser.add_subparsers(dest="action", required=True)
+    command = commands.add_parser("run")
     command.add_argument("--scenario", type=Path, required=True)
     command.add_argument("--out", type=Path, required=True)
+    kafka = commands.add_parser("kafka", help="Run plan v2 on a fresh Kafka/Flink stand")
+    kafka.add_argument("--plan", type=Path, required=True)
+    kafka.add_argument("--out", type=Path, required=True)
+    kafka.add_argument("--profile", type=Path, default=Path(__file__).with_name("sst.json"))
+    kafka.add_argument("--timeout", type=int, default=150, help="Seconds per readiness/finalization check")
     args = parser.parse_args()
     try:
+        if args.action == "kafka":
+            from .experiment import run as run_kafka
+            return run_kafka(args.plan, args.out, args.profile, args.timeout)
         return run(args.scenario, args.out)
     except (OSError, ValueError) as exc:
         print(f"configuration/output error: {exc}", file=sys.stderr)

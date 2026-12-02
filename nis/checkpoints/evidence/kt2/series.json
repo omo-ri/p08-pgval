@@ -1,0 +1,134 @@
+{
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "periods": 60,
+  "requests_per_minute": 8,
+  "rate": 45,
+  "guarantee": "e1",
+  "bin_seconds": 15,
+  "threshold": 0.9,
+  "control_reference": "bins 2 through 6 after first main send (30..105 s)",
+  "recovery": "end of third consecutive qualified post-removal bin during ongoing input",
+  "order_seed": 2026,
+  "stand_sha256": {
+    "pgval/app/target/kt2-http.jar": "de9481172a44e3dd3d5a21426368e988259384b7653bd157fe768737dd11a279",
+    "pgval/app/compose.yaml": "cd9b13680587a54137c772a147b7077e43c0ab2a8c1be5739d4561a12003f313",
+    "pgval/app/http-compose.yaml": "859797c6da9b9ff130e24ed4c94a7b3f5951eeb681f80de1eac4a72e142be761",
+    "pgval/app/http-profile.json": "39a192a479814a11b0abb674f8de3c6010605c0338dcb3616bf13bdbcdfe334f",
+    "pgval/app/http-proxy.json": "d37a6ece64e0edc774dd5886f2cb21901aeecf8e645fdac35632509524f12d12",
+    "pgval/executor/stand.yaml": "80632927af100927c59de8ba99c012dc43f4f69751741c88296cb6f2e5095087"
+  },
+  "runs": [
+    {
+      "key": "s11-delay",
+      "seed": 11,
+      "mode": "delay",
+      "input_sha256": "02d4455f373a7cde3dc36fc64f07ca58ad12735b2d36f12742b1bdf7e2e42afa",
+      "plan_sha256": "7c9fed651419803bd2bf9986b1b9dd963eb4dd186c9aa233c04246b88020be08",
+      "folder": "s11-delay",
+      "status": "passed"
+    },
+    {
+      "key": "s11-stage",
+      "seed": 11,
+      "mode": "stage",
+      "input_sha256": "02d4455f373a7cde3dc36fc64f07ca58ad12735b2d36f12742b1bdf7e2e42afa",
+      "plan_sha256": "bf389f6d696154ad0e71c2f7c4737a3f334eeeb0ea0d50b3be1b03f5b4bf00f0",
+      "folder": "s11-stage",
+      "status": "passed"
+    },
+    {
+      "key": "s11-timer",
+      "seed": 11,
+      "mode": "timer",
+      "input_sha256": "02d4455f373a7cde3dc36fc64f07ca58ad12735b2d36f12742b1bdf7e2e42afa",
+      "plan_sha256": "85e2fb36685a8a5ab561e562c870458c9940128f6b4d3056f07649c6370ad2a7",
+      "folder": "s11-timer",
+      "status": "passed"
+    },
+    {
+      "key": "s11-control",
+      "seed": 11,
+      "mode": "control",
+      "input_sha256": "02d4455f373a7cde3dc36fc64f07ca58ad12735b2d36f12742b1bdf7e2e42afa",
+      "plan_sha256": "4807272fcd70efd33160bf8eb0883fae9279fe4a007095856520952d41b62738",
+      "folder": "s11-control",
+      "status": "passed"
+    },
+    {
+      "key": "s22-control",
+      "seed": 22,
+      "mode": "control",
+      "input_sha256": "80c53367193115186a259d639238319cfacd5bb7ab97be2ea17fba49bfa8dcc8",
+      "plan_sha256": "d5fde250073843068725722aa5bec2cbbec87168785db277acc23dedb2b8fbd0",
+      "folder": "s22-control",
+      "status": "passed"
+    },
+    {
+      "key": "s22-stage",
+      "seed": 22,
+      "mode": "stage",
+      "input_sha256": "80c53367193115186a259d639238319cfacd5bb7ab97be2ea17fba49bfa8dcc8",
+      "plan_sha256": "b8a7e4256f64007aba3f44b464b406f79a55d70a59485e80f0139d847c0ce296",
+      "folder": "s22-stage",
+      "status": "passed"
+    },
+    {
+      "key": "s22-delay",
+      "seed": 22,
+      "mode": "delay",
+      "input_sha256": "80c53367193115186a259d639238319cfacd5bb7ab97be2ea17fba49bfa8dcc8",
+      "plan_sha256": "223f2225b379cd428eb915de207e4873651e4c69634ef35b2c414c9134ec64bb",
+      "folder": "s22-delay",
+      "status": "passed"
+    },
+    {
+      "key": "s22-timer",
+      "seed": 22,
+      "mode": "timer",
+      "input_sha256": "80c53367193115186a259d639238319cfacd5bb7ab97be2ea17fba49bfa8dcc8",
+      "plan_sha256": "db574fe432833ff7a35d519c6be739941a3487510a2132eb2c0f4c0c17c782e7",
+      "folder": "s22-timer",
+      "status": "passed"
+    },
+    {
+      "key": "s33-control",
+      "seed": 33,
+      "mode": "control",
+      "input_sha256": "e0fe04bdb344b6d6ea2715c1e55922ec4dd67addb007e74499e6c0f9e7b0b36d",
+      "plan_sha256": "9c448a20faddf58a837628fa9af1208a3d10b8cbf5da829984690d8996f95716",
+      "folder": "s33-control",
+      "status": "passed"
+    },
+    {
+      "key": "s33-timer",
+      "seed": 33,
+      "mode": "timer",
+      "input_sha256": "e0fe04bdb344b6d6ea2715c1e55922ec4dd67addb007e74499e6c0f9e7b0b36d",
+      "plan_sha256": "06c611fd42857eb9919cfb021c7384ceb0813de0d675952ec228381bf81ea6e9",
+      "folder": "s33-timer",
+      "status": "passed"
+    },
+    {
+      "key": "s33-delay",
+      "seed": 33,
+      "mode": "delay",
+      "input_sha256": "e0fe04bdb344b6d6ea2715c1e55922ec4dd67addb007e74499e6c0f9e7b0b36d",
+      "plan_sha256": "927486c014109a2dfa344e4a141009517d12d8b55679ff0b6f3f055bbb0a7324",
+      "folder": "s33-delay",
+      "status": "passed"
+    },
+    {
+      "key": "s33-stage",
+      "seed": 33,
+      "mode": "stage",
+      "input_sha256": "e0fe04bdb344b6d6ea2715c1e55922ec4dd67addb007e74499e6c0f9e7b0b36d",
+      "plan_sha256": "dc9e5dc6c6f032e4586b0eea76a9171b148d32cab96b16189bdb288f99648578",
+      "folder": "s33-stage",
+      "status": "passed"
+    }
+  ]
+}

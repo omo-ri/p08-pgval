@@ -1,59 +1,11 @@
-"""Independent offline Oracle for PGVal Flink SST; legacy KStreams fixtures retained.
-Supports unique IDs, monotonic event time, and final PageStatistics outputs only.
-"""
+"""Offline validation of PGVal runs from a plan and saved Kafka records."""
 import argparse
 from collections import Counter, defaultdict
-from datetime import datetime, timedelta
 import json
 from pathlib import Path
-from pgval.plan import planned_events
-
-EPOCH = datetime(1970, 1, 1)
-FORMAT = '%Y-%m-%dT%H:%M:%S.%f'
-
-
-def read(path):
-    return json.loads(Path(path).read_text())
-
-
-def read_records(path):
-    """Read JSON arrays, JSONL values or Kafka console producer key<TAB>value."""
-    text = Path(path).read_text(encoding='utf-8')
-    if text.lstrip().startswith('['):
-        rows = json.loads(text)
-    else:
-        rows = []
-        for number, line in enumerate(text.splitlines(), 1):
-            if not line.strip():
-                continue
-            try:
-                if '\t' in line:
-                    key, value = line.split('\t', 1)
-                    row = json.loads(value)
-                    if json.loads(key) != row.get('page'):
-                        raise ValueError('Kafka key differs from page')
-                else:
-                    row = json.loads(line)
-                rows.append(row)
-            except (ValueError, TypeError, AttributeError) as error:
-                raise ValueError(f'{path}:{number}: {error}') from error
-    if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
-        raise ValueError(f'{path}: expected records to be JSON objects')
-    return rows
-
-
-def timestamp(value):
-    if type(value) is int:
-        return value
-    if not isinstance(value, str):
-        raise ValueError('timestamp must be integer milliseconds or an ISO date string')
-    # Upstream Jackson format has no timezone; smoke harness uses UTC explicitly.
-    delta = datetime.strptime(value, FORMAT) - EPOCH
-    return delta.days * 86400000 + delta.seconds * 1000 + delta.microseconds // 1000
-
-
-def formatted(value):
-    return (EPOCH + timedelta(milliseconds=value)).isoformat(timespec='milliseconds')
+from pgval.plan import TWO_LEVEL_TOPOLOGY, input_key_field, planned_events
+from pgval.validator import two_level, two_level_check
+from pgval.validator.records import formatted, read, read_records, timestamp
 
 
 def check_plan(plan):
@@ -158,52 +110,92 @@ def validate(expected, actual, complete, guarantee='e1'):
                 limitation='Validates observable SST outputs only; upstream deduplicates IDs inside aggregates. No end-to-end fault or exactly-once proof.')
 
 
-def main():
+def _validate_sst(plan, expected, args):
+    result = validate(expected, read_records(args.outputs), args.complete, plan.get('processing_guarantee', 'e1'))
+    result['late_records'] = None
+    if args.late_outputs:
+        late = read_records(args.late_outputs)
+        result['late_records'] = len(late)
+        if late:
+            result['issues'].append(dict(errors=['unexpected_late_output'], records=late))
+            result['strict_output_match'] = False if args.complete else None
+            result['status'] = 'fail' if args.complete else 'incomplete'
+    result['scope'] = 'observable main output; no fault execution verification'
+    return result
+
+
+def _validate_two_level(plan, expected, args):
+    result = two_level_check.validate(
+        expected, read_records(args.minute_stats, 'window_start'), read_records(args.period_status, 'window_start'),
+        horizon=plan['evaluate_until_ms'], complete=args.complete, guarantee=plan['processing_guarantee'])
+    result['scope'] = 'committed minute_stats and period_status for the evaluated windows'
+    return result
+
+
+def _record_counts(rows):
+    return Counter(json.dumps(row, sort_keys=True) for row in rows)
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser()
-    for name in ('plan', 'outputs', 'report'):
+    for name in ('plan', 'report'):
         parser.add_argument('--' + name, required=True)
+    parser.add_argument('--outputs', help='SST main output log')
+    parser.add_argument('--minute-stats', help='Committed minute_stats records for the two-level topology')
+    parser.add_argument('--period-status', help='Committed period_status records for the two-level topology')
     parser.add_argument('--inputs', help='Optional submission log for v2; required for legacy v1')
-    parser.add_argument('--observed-inputs', help='Kafka click JSONL; compare to the ordered producer input without assuming cross-partition order')
+    parser.add_argument('--observed-inputs', help='Input records read from Kafka; order across partitions is ignored')
     parser.add_argument('--late-outputs', help='lateOutput JSONL; baseline workload expects no late events')
-    parser.add_argument('--complete', action='store_true', help='Assert finalization and collection are complete; not inferred from logs')
-    args = parser.parse_args()
+    parser.add_argument('--complete', action='store_true', help='Confirm finalization and collection for all evaluated outputs')
+    args = parser.parse_args(argv)
     try:
         plan = read(args.plan)
+        if not isinstance(plan, dict):
+            raise ValueError('plan must be a JSON object')
+        is_two_level = plan.get('topology') == TWO_LEVEL_TOPOLOGY
         version = plan.get('schema_version', 1)
-        canonical = lambda rows: Counter(json.dumps(row, sort_keys=True) for row in rows)
         if version == 2:
             inputs = planned_events(plan)
-            if args.inputs and canonical(inputs) != canonical(read_records(args.inputs)):
-                raise ValueError('Submission log differs from planned publications')
-        elif version == 1 and args.inputs:
+        elif version == 1 and args.inputs and not is_two_level:
             inputs = read_records(args.inputs)
         else:
             raise ValueError('Unsupported plan version or missing --inputs for legacy v1')
+        key_field = input_key_field(plan) if version == 2 else 'page'
+        if version == 2 and args.inputs and _record_counts(inputs) != _record_counts(read_records(args.inputs, key_field)):
+            raise ValueError('Submission log differs from planned publications')
         if args.observed_inputs:
-            observed = read_records(args.observed_inputs)
-            canonical = lambda rows: Counter(json.dumps(row, sort_keys=True) for row in rows)
-            if canonical(inputs) != canonical(observed):
+            observed = read_records(args.observed_inputs, key_field)
+            if _record_counts(inputs) != _record_counts(observed):
                 raise ValueError('Broker-observed input differs from submitted input; reconcile delivery before evaluating application output')
-        expected = oracle(inputs, plan)
-        result = validate(expected, read_records(args.outputs), args.complete, plan.get('processing_guarantee', 'e1'))
-        if args.late_outputs:
-            late = read_records(args.late_outputs)
-            result['late_records'] = len(late)
-            if late:
-                result['issues'].append(dict(errors=['unexpected_late_output'], records=late))
-                result['strict_output_match'] = False if args.complete else None
-                result['status'] = 'fail' if args.complete else 'incomplete'
+        if is_two_level:
+            if not (args.minute_stats and args.period_status) or args.outputs or args.late_outputs:
+                raise ValueError('two-level outputs require --minute-stats and --period-status')
+            expected = two_level.aggregate_requests(plan, inputs)
         else:
-            result['late_records'] = None
-        result['fault_execution'] = ('unspecified_legacy_plan' if version == 1 else
-                                     'not_checked' if any(a.get('type') == 'fault' for a in plan['actions']) else 'not_requested')
-        result['scope'] = 'observable main output; no fault execution verification'
-        result['sources'] = dict(plan=args.plan, inputs=args.inputs, outputs=args.outputs,
-                                 late_outputs=args.late_outputs, observed_inputs=args.observed_inputs)
+            if not args.outputs or args.minute_stats or args.period_status:
+                raise ValueError('SST requires --outputs and optionally --late-outputs')
+            expected = oracle(inputs, plan)
     except (ValueError, KeyError, TypeError, OSError, OverflowError) as error:
         result = dict(status='invalid_input', error=str(error))
-    Path(args.report).write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
-    print(json.dumps(result, ensure_ascii=False))
+    else:
+        try:
+            evaluate = _validate_two_level if is_two_level else _validate_sst
+            result = evaluate(plan, expected, args)
+        except OSError as error:
+            result = dict(status='incomplete', issues=[dict(error='unavailable_output_log', detail=str(error))])
+        except (ValueError, KeyError, TypeError, OverflowError) as error:
+            result = dict(status='fail' if args.complete else 'incomplete',
+                          strict_output_match=False if args.complete else None,
+                          issues=[dict(error='malformed_application_output', detail=str(error))])
+        result['fault_execution'] = ('unspecified_legacy_plan' if version == 1 else
+                                     'not_checked' if any(a.get('type') == 'fault' for a in plan['actions']) else 'not_requested')
+        result['sources'] = dict(plan=args.plan, inputs=args.inputs, observed_inputs=args.observed_inputs)
+        if is_two_level:
+            result['sources'].update(minute_stats=args.minute_stats, period_status=args.period_status)
+        else:
+            result['sources'].update(outputs=args.outputs, late_outputs=args.late_outputs)
+    Path(args.report).write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps(result))
     return 0 if result['status'] == 'pass' else 1
 
 if __name__ == '__main__':

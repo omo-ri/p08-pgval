@@ -1,5 +1,7 @@
 # pgval/app/job/: собственное задание Flink
 
+Сборка `bash pgval/app/job/build.sh http` создаёт `pgval/app/target/kt2-http.jar`. Исполнитель запускает из него два задания `p08.http.HttpJob` на отдельных TaskManager. Первое рассчитывает `minute_stats`, второе читает подтверждённые записи Kafka и применяет `alert.condition` из плана. Оба используют общий контракт с независимым валидатором. [Запуск и проверка](../../../README.md#сквозной-запуск-кт-2) · [Спецификация](../../../docs/topology-two-level.md)
+
 Задание команды: Kafka `click` → конвейер → Kafka `output` / `lateOutput`. Не зависит от кода автора; версии Flink и коннектора Kafka (1.17.1) те же, что у baseline.
 
 ```bash
