@@ -1,1 +1,2 @@
 *.sh text eol=lf
+nis/checkpoints/evidence/kt2/s11-stage/** -text whitespace=cr-at-eol

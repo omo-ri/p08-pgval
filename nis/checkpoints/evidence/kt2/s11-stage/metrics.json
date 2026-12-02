@@ -1,0 +1,109 @@
+{
+  "measured_input": 5400,
+  "input_observed": 5402,
+  "duration_s": 119.984,
+  "bin_s": 15,
+  "steady_control_candidate_eps": 49.21333333333333,
+  "all_visible_eps": 42.50930875140714,
+  "latency_ms": {
+    "p50": {
+      "lower": 8203.0,
+      "upper": 8250.0
+    },
+    "p95": {
+      "lower": 22078.0,
+      "upper": 22109.0
+    }
+  },
+  "latency_definition": "Kafka input append (bounded by send and ack) to first observation of final committed output",
+  "throughput_bins": [
+    {
+      "start_s": 0.0,
+      "end_s": 15.0,
+      "unique_requests": 449,
+      "events_per_second": 29.933333333333334
+    },
+    {
+      "start_s": 15.0,
+      "end_s": 30.0,
+      "unique_requests": 180,
+      "events_per_second": 12.0
+    },
+    {
+      "start_s": 30.0,
+      "end_s": 45.0,
+      "unique_requests": 991,
+      "events_per_second": 66.06666666666666
+    },
+    {
+      "start_s": 45.0,
+      "end_s": 60.0,
+      "unique_requests": 719,
+      "events_per_second": 47.93333333333333
+    },
+    {
+      "start_s": 60.0,
+      "end_s": 75.0,
+      "unique_requests": 631,
+      "events_per_second": 42.06666666666667
+    },
+    {
+      "start_s": 75.0,
+      "end_s": 90.0,
+      "unique_requests": 719,
+      "events_per_second": 47.93333333333333
+    },
+    {
+      "start_s": 90.0,
+      "end_s": 105.0,
+      "unique_requests": 631,
+      "events_per_second": 42.06666666666667
+    }
+  ],
+  "recovery": {
+    "reference_eps": 44.38666666666666,
+    "target_eps": 39.948,
+    "confirmed_s": 60.0,
+    "ongoing_input_s": 93.937,
+    "requests_sent_after_removal": 4227,
+    "post_removal_bins": [
+      {
+        "start_s": 0.0,
+        "end_s": 15.0,
+        "unique_requests": 0,
+        "events_per_second": 0.0
+      },
+      {
+        "start_s": 15.0,
+        "end_s": 30.0,
+        "unique_requests": 1440,
+        "events_per_second": 96.0
+      },
+      {
+        "start_s": 30.0,
+        "end_s": 45.0,
+        "unique_requests": 720,
+        "events_per_second": 48.0
+      },
+      {
+        "start_s": 45.0,
+        "end_s": 60.0,
+        "unique_requests": 630,
+        "events_per_second": 42.0
+      },
+      {
+        "start_s": 60.0,
+        "end_s": 75.0,
+        "unique_requests": 720,
+        "events_per_second": 48.0
+      },
+      {
+        "start_s": 75.0,
+        "end_s": 90.0,
+        "unique_requests": 630,
+        "events_per_second": 42.0
+      }
+    ],
+    "censored": false
+  }
+}

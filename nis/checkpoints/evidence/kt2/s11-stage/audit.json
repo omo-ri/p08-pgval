@@ -1,0 +1,25 @@
+{
+  "status": "pass",
+  "plan_sha256": "bf389f6d696154ad0e71c2f7c4737a3f334eeeb0ea0d50b3be1b03f5b4bf00f0",
+  "input": {
+    "status": "match",
+    "planned": 5402,
+    "observed": 5402,
+    "missing": 0,
+    "extra": 0
+  },
+  "output_schema_errors": [],
+  "evidence_errors": [],
+  "confirmed_faults": [
+    {
+      "action_id": "restart-at-minute",
+      "observed_duration_ms": 7594.0
+    }
+  ],
+  "validator_status": "pass",
+  "topic_records": {
+    "request": 5402,
+    "minute_stats": 601,
+    "period_status": 60
+  }
+}

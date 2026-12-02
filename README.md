@@ -80,11 +80,33 @@ python3 -m pgval.executor kafka --profile pgval/app/http-profile.json \
 python3 -m pgval.executor.audit --run runs/kt2-hand
 ```
 
-Файл `runs/kt2-hand/validation.json` содержит вердикты для 4 измеряемых минут и 2 периодов. Исполнитель сохраняет фактический вход, подтверждённый выход, журнал отказов и подтверждение финализации. Для сравнительной серии укажите новый каталог запуска.
+Файл `runs/kt2-hand/validation.json` содержит вердикты для 4 измеряемых минут и 2 периодов. Исполнитель сохраняет фактический вход, подтверждённый выход, журнал отказов и подтверждение финализации.
+
+Для повтора демонстрации со стадийным рестартом после сборки выполните сохранённый план. Ожидается подтверждённый рестарт TaskManager, совпадение 600 минут и 60 периодов с эталоном и вердикт аудита `pass`.
+
+```bash
+evidence=nis/checkpoints/evidence/kt2
+python3 -m pgval.executor kafka --profile pgval/app/http-profile.json \
+  --plan "$evidence/s11-stage/plan.json" --out runs/kt2-stage-replay
+python3 -m pgval.executor.audit --run runs/kt2-stage-replay
+```
+
+Для сравнительной серии укажите новый каталог запуска.
 
 ```bash
 python3 -u -m pgval.experiments.kt2_series --out runs/kt2-series --seeds 11 22 33
 python3 -m pgval.experiments.kt2_results --series runs/kt2-series --out runs/kt2-tables
+```
+
+### Проверка сохранённых прогонов КТ-2
+
+Для аудита и пересчёта по опубликованным данным достаточно Python 3.12. [Описание файлов и контрольная сумма архива](nis/checkpoints/evidence/kt2/README.md)
+
+```bash
+evidence=nis/checkpoints/evidence/kt2
+python3 -m pgval.executor.audit --run "$evidence/s11-stage"
+python3 -m zipfile -e "$evidence/series-data.zip" runs/kt2-published
+python3 -m pgval.experiments.kt2_results --series runs/kt2-published --out runs/kt2-rebuilt
 ```
 
 [Результаты КТ-2](nis/checkpoints/02.md) · [Описание выходов Flink](docs/topology-two-level.md) · [Файлы исполнителя](pgval/executor/KAFKA.md)

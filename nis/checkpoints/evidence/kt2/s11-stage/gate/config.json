@@ -1,0 +1,6 @@
+{
+  "run_id": "p08-kt2-7f62af413fd9",
+  "action_id": "restart-at-minute",
+  "name": "before_minute_emit",
+  "window_start": 5040000
+}
